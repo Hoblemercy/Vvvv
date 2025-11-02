@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Chat Dashboard</title>
+
+  <!-- Google reCAPTCHA -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+  <style>
+    /* Global Styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #0a0014 0%, #2a005a 50%, #000 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    h1, h2 {
+      text-align: center;
+      font-weight: 600;
+    background: linear-gradient(135deg, #a855ff, #ff66cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 15px rgba(168, 85, 255, 0.6));
+  margin-bottom: 14px;
+  animation: iconPulse 2.5s ease-in-out infinite;
+}
+
+
+@keyframes iconPulse {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(168, 85, 255, 0.6)); }
+  50% { filter: drop-shadow(0 0 25px rgba(255, 102, 204, 0.8)); }
+}
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-top: 20px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .group-card {
+      background: rgba(255, 255, 255, 0.15);
+      margin: 20px 0;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .group-card:hover {
+      transform: scale(1.05);
+    }
+
+    .group-card button {
+      background-color: rgba(255, 102, 204, 0.8);
+      color: #fff;
+      font-size: 18px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 15px;
+      transition: 0.3s ease;
+    }
+
+    .group-card button:hover {
+      background-color: blueviolet;
+    }
+
+    .group-terms {
+      margin-top: 15px;
+      padding: 15px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      display: none;
+      backdrop-filter: blur(5px);
+    }
+
+    .login-section button {
+      background-color: #7c4dff;
+      color: #fff;
+      margin: 5px;
+      font-size: 16px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .login-section button:hover {
+      background-color: #651fff;
+    }
+
+    .agreementSection {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .agreementSection label {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .agreementSection input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    .agreementSection .joinBtn {
+      margin-top: 15px;
+      width: 100%;
+      background-color: rgba(255, 102, 204, 0.8);
+      font-size: 18px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .agreementSection .joinBtn:disabled {
+      background-color: #999;
+      cursor: not-allowed;
+    }
+
+    /* Responsive design */
+    @media(max-width: 600px) {
+      h1 { font-size: 32px; }
+      h2 { font-size: 22px; }
+      .group-card button, .login-section button, .agreementSection .joinBtn { font-size: 16px; padding: 10px 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section id="groupChat" class="group-section">
+    <div class="container">
+      <h1 class="group-title">Group Chat</h1>
+      <p class="group-instruction">Select a group, log in, agree to the terms & conditions, and pass CAPTCHA to join!</p>
+
+      <!-- Groups -->
+      <div class="group-card">
+        <button class="openBtn" data-group="friendly">Friendly Chat</button>
+        <div class="group-terms" data-group="friendly">
+          <h2>Friendly Group Terms</h2>
+          <p>All members must be respectful and kind. Casual friendly chat only.</p>
+
+          <div class="login-section">
+            <button class="loginEmailBtn" data-group="friendly">Continue with Email</button>
+            <button class="loginGoogleBtn" data-group="friendly">Continue with Google</button>
+          </div>
+
+          <div class="agreementSection hidden">
+            <label>
+              <input type="checkbox" class="agreeCheckbox" data-group="friendly">
+              I have read and agree to the Terms and Conditions
+            </label>
+
+            <div class="g-recaptcha" data-sitekey="YOUR_RECAPTCHA_SITE_KEY"></div>
+
+            <button class="joinBtn" data-group="friendly" disabled>Join Friendly Group</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-card">
+        <button class="openBtn" data-group="mature">Mature Chat</button>
+        <div class="group-terms" data-group="mature">
+          <h2>Mature Group Terms</h2>
+          <p>Members must be 18+. Respectful conversations only. No harassment or explicit content.</p>
+
+          <div class="login-section">
+            <button class="loginEmailBtn" data-group="mature">Continue with Email</button>
+            <button class="loginGoogleBtn" data-group="mature">Continue with Google</button>
+          </div>
+
+          <div class="agreementSection hidden">
+            <label>
+              <input type="checkbox" class="agreeCheckbox" data-group="mature">
+              I have read and agree to the Terms and Conditions
+            </label>
+
+            <div class="g-recaptcha" data-sitekey="YOUR_RECAPTCHA_SITE_KEY"></div>
+
+            <button class="joinBtn" data-group="mature" disabled>Join Mature Group</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-card">
+        <button class="openBtn" data-group="naughty">Naughty Chat</button>
+        <div class="group-terms" data-group="naughty">
+          <h2>Naughty Group Terms</h2>
+          <p>Members must be 18+. Flirtatious and adult-themed chat. Be respectful & consensual.</p>
+
+          <div class="login-section">
+            <button class="loginEmailBtn" data-group="naughty">Continue with Email</button>
+            <button class="loginGoogleBtn" data-group="naughty">Continue with Google</button>
+          </div>
+
+          <div class="agreementSection hidden">
+            <label>
+              <input type="checkbox" class="agreeCheckbox" data-group="naughty">
+              I have read and agree to the Terms and Conditions
+            </label>
+
+            <div class="g-recaptcha" data-sitekey="YOUR_RECAPTCHA_SITE_KEY"></div>
+
+            <button class="joinBtn" data-group="naughty" disabled>Join Naughty Group</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // Show Terms on Open Button Click
+    document.querySelectorAll('.openBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        const terms = document.querySelector(`.group-terms[data-group="${group}"]`);
+        terms.style.display = terms.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+
+    // Show Agreement Section on Login
+    document.querySelectorAll('.loginEmailBtn, .loginGoogleBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        const agreement = document.querySelector(`.group-terms[data-group="${group}"] .agreementSection`);
+        agreement.classList.remove('hidden');
+      });
+    });
+
+    // Enable Join Button when Checkbox is Checked
+    document.querySelectorAll('.agreeCheckbox').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        const group = cb.dataset.group;
+        const joinBtn = document.querySelector(`.joinBtn[data-group="${group}"]`);
+        joinBtn.disabled = !cb.checked;
+      });
+    });
+
+    // Join Button Action
+    document.querySelectorAll('.joinBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        alert(`Welcome! Redirecting to ${group} group...`);
+        // Redirect to group page
+        window.location.href = 'group.html';
+      });
+    });
+  </script>
+
+</body>
+</html>

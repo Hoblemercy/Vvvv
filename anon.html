@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Anonymous Message</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* [YOUR FULL CSS — UNCHANGED] */
+    * { box-sizing: border-box; transition: all 0.3s ease; }
+    body { margin: 0; padding: 0; font-family: 'Cabinet Grotesk', sans-serif;
+      background: linear-gradient(135deg, #0a0014 0%, #2a005a 50%, #000 100%);
+      color: #fff; display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; overflow-x: hidden; }
+    .anon-main { width: 95%; max-width: 600px; text-align: center; padding: 20px; }
+    .box { background: rgba(255,255,255,0.05); padding: 35px 25px; border-radius: 18px;
+      box-shadow: 0 0 25px rgba(160,64,255,0.2), inset 0 0 10px rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px); }
+    #userProfile { display: flex; align-items: center; background: linear-gradient(135deg,#111,#1e0035);
+      border: 1px solid rgba(255,255,255,0.1); padding: 12px; width: 85%; margin: 15px auto;
+      border-radius: 14px; justify-content: flex-start; position: relative;
+      box-shadow: 0 0 10px rgba(173,83,255,0.2); }
+    #profilePic { width: 65px; height: 65px; border-radius: 50%; margin-right: 12px; border: 2px solid #a855ff; }
+    #profileName { font-weight: 600; font-size: 19px; }
+    textarea { width: 90%; margin: 15px auto; background: rgba(255,255,255,0.08); border-radius: 20px;
+      padding: 30px 20px; font-size: 30px; border: 1px solid rgba(255,255,255,0.2);
+      outline: none; resize: none; color: #fff; }
+    input, #senderUsername { width: 90%; font-size: 16px; padding: 12px; margin-top: 12px;
+      border-radius: 10px; background: rgba(255,255,255,0.08); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); outline: none; }
+    button { background: linear-gradient(90deg,#a855ff,#ff66cc); color: #fff; font-size: 17px;
+      padding: 12px 50px; border-radius: 25px; border: none; cursor: pointer; margin-top: 16px;
+      font-weight: 600; box-shadow: 0 0 15px rgba(168,85,255,0.5); }
+    button:hover { box-shadow: 0 0 25px rgba(255,102,204,0.6); transform: scale(1.03); }
+    @keyframes shake { 0%,100% { transform: rotate(0deg); } 20% { transform: rotate(-15deg); }
+      40% { transform: rotate(15deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(10deg); } }
+    .hint-shake { animation: shake 0.5s; }
+    .muted { margin-top: 20px; font-size: 15px; opacity: 0.85; }
+    #signupPrompt { margin-top: 12px; }
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+      background: rgba(30,30,30,0.95); color: #fff; padding: 14px 24px; border-radius: 12px;
+      font-size: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+      z-index: 1000; display: flex; align-items: center; gap: 12px; opacity: 0;
+      transition: all 0.4s ease; border-left: 4px solid #a855ff; }
+    .toast.show { opacity: 1; bottom: 40px; }
+    .toast.success { border-left-color: #28a745; }
+    .toast.error { border-left-color: #dc3545; }
+    .toast button { background: none; border: none; color: #aaa; font-size: 1.4rem;
+      cursor: pointer; margin: 0; padding: 0; width: auto; box-shadow: none; }
+    .signup-link { color: #a855ff; text-decoration: underline; cursor: pointer; }
+    @media (max-width: 600px) {
+      .box { padding: 25px 18px; }
+      #userProfile { flex-direction: column; text-align: center; width: 95%; }
+      textarea, input { padding: 30px 20px; font-size: 25px; width: 95%; }
+      button { width: 90%; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="anon-main">
+    <div class="box">
+      <h2>Send an anonymous message</h2>
+      <p>This will be delivered anonymously.</p>
+
+      <div id="userProfile">
+        <img id="profilePic" src="https://via.placeholder.com/80" alt="">
+        <div id="profileName">Loading...</div>
+      </div>
+
+      <div style="position: relative;">
+        <textarea id="anonText" rows="6" placeholder="Write something..."></textarea>
+        <span id="hintIcon" title="Click for a random question" 
+              style="position:absolute; top:20px; right:20px; cursor:pointer; background: white; border-radius:40%; font-size:25px;">Lightbulb</span>
+        <div id="hintOverlay" style="position: absolute; top: 5px; left: 5px; right: 5px; pointer-events: none;
+             color: rgba(0,0,0,0.7); font-size: 14px; white-space: pre-wrap; opacity: 0; transition: opacity 0.5s;"></div>
+      </div>
+
+      <p>Want a reply? Enter your username below.</p>
+      <input id="senderUsername" type="text" placeholder="Your username (optional)">
+      <p id="usernameStatus" class="muted"></p>
+
+      <button id="sendAnon">Send</button>
+      <div id="sentMsg" class="muted"></div>
+    </div>
+  </main>
+
+  <div id="toastContainer"></div>
+  <audio id="messageSound" src="/notify.mp3" preload="auto"></audio>
+  <script defer src="questions.js"></script>
+
+
+  <!-- SEND LOGIC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, get, push, set, update } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyChfpT3BU8J2XKm9NrhppWUMd4d8o3j4HQ",
+  authDomain: "anonconnect-f25c0.firebaseapp.com",
+  databaseURL: "https://anonconnect-f25c0-default-rtdb.firebaseio.com",
+  projectId: "anonconnect-f25c0",
+  storageBucket: "anonconnect-f25c0.firebasestorage.app",
+  messagingSenderId: "160270594223",
+  appId: "1:160270594223:web:73c29f516522b72953a45a",
+  measurementId: "G-03TNCJ6242"
+};
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const anonUsername = urlParams.get('') || urlParams.keys().next().value;
+
+    const profilePic = document.getElementById('profilePic');
+    const profileName = document.getElementById('profileName');
+    const anonText = document.getElementById('anonText');
+    const senderUsername = document.getElementById('senderUsername');
+    const usernameStatus = document.getElementById('usernameStatus');
+    const sendBtn = document.getElementById('sendAnon');
+    const sentMsg = document.getElementById('sentMsg');
+    const toastContainer = document.getElementById('toastContainer');
+    const messageSound = document.getElementById('messageSound');
+
+    let targetUid = null;
+    let lastClickId = null;
+    let senderUid = null;
+
+    function showToast(msg, type = "info") {
+      const t = document.createElement('div');
+      t.className = `toast ${type}`;
+      t.innerHTML = `<span>${msg}</span><button>×</button>`;
+      toastContainer.appendChild(t);
+      requestAnimationFrame(() => t.classList.add('show'));
+      t.querySelector('button').onclick = () => t.remove();
+      setTimeout(() => t.remove(), 4000);
+    }
+
+    function playSound() {
+      messageSound.currentTime = 0;
+      messageSound.play().catch(() => {});
+    }
+
+    // Validate username
+    let debounce;
+    senderUsername.addEventListener('input', () => {
+      clearTimeout(debounce);
+      const name = senderUsername.value.trim();
+      usernameStatus.textContent = '';
+      senderUid = null;
+      if (!name) return;
+      debounce = setTimeout(async () => {
+        const snap = await get(ref(db, `usernames/${name}`));
+        if (snap.exists()) {
+          senderUid = snap.val();
+          usernameStatus.innerHTML = `Valid. You can get replies.`;
+          usernameStatus.style.color = '#28a745';
+        } else {
+          usernameStatus.innerHTML = `Invalid. <span class="signup-link">Sign up</span> to reply.`;
+          usernameStatus.style.color = '#ffc107';
+          usernameStatus.querySelector('.signup-link').onclick = () => {
+            window.location.href = '/signup.html';
+          };
+        }
+      }, 600);
+    });
+
+    anonText.addEventListener('input', () => {
+      const len = anonText.value.length;
+      if (len > 500) anonText.value = anonText.value.substring(0, 500);
+      sendBtn.disabled = len === 0;
+    });
+
+    async function recordClick() {
+      if (!targetUid) return;
+      const clickRef = push(ref(db, `users/${targetUid}/insights/clicks`));
+      await set(clickRef, { ts: Date.now(), sentMessage: false, notified: false, seen: false });
+      lastClickId = clickRef.key;
+    }
+
+    async function loadRecipient() {
+      if (!anonUsername) return showToast("Invalid link.", "error");
+      try {
+        const mappingSnap = await get(ref(db, `anon_usernames/${anonUsername}`));
+        if (!mappingSnap.exists()) return showToast("Link expired.", "error");
+        targetUid = mappingSnap.val();
+        const userSnap = await get(ref(db, `users/${targetUid}`));
+        const user = userSnap.val();
+        if (!user) return showToast("User not found.", "error");
+        profileName.textContent = user.displayName || `@${anonUsername}`;
+        profilePic.src = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || anonUsername)}&background=a855ff&color=fff&size=128`;
+        await recordClick();
+      } catch (err) {
+        showToast("Load failed.", "error");
+      }
+    }
+
+    sendBtn.onclick = async () => {
+      const text = anonText.value.trim();
+      if (!text || !targetUid) return;
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Sending...";
+      try {
+        const msgRef = push(ref(db, `users/${targetUid}/inbox`));
+        await set(msgRef, { text, from: senderUid || null, time: Date.now(), read: false, notified: false });
+        if (lastClickId) {
+          await update(ref(db, `users/${targetUid}/insights/clicks/${lastClickId}`), { sentMessage: true, notified: true });
+        }
+        if (senderUid) {
+          const sentRef = push(ref(db, `users/${senderUid}/sent_anon`));
+          await set(sentRef, { to: targetUid, text, time: Date.now() });
+        }
+        anonText.value = ''; senderUsername.value = ''; usernameStatus.textContent = '';
+        sendBtn.textContent = "Sent!"; sentMsg.textContent = senderUid ? "Sent! Check inbox." : "Sent anonymously.";
+        showToast("Message sent!", "success"); playSound();
+        setTimeout(() => { sendBtn.textContent = "Send"; sendBtn.disabled = false; sentMsg.textContent = ""; }, 2000);
+      } catch (err) {
+        sendBtn.textContent = "Send"; sendBtn.disabled = false;
+        showToast("Send failed.", "error");
+      }
+    };
+
+    window.onload = loadRecipient;
+  </script>
+</body>
+</html>

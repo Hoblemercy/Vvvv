@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AnonConnect — Join the Anonymous Fun 🎭</title>
+  <meta name="description" content="Join anonymous group chats, play Truth or Dare, and share secret messages — free, safe, and fun!" />
+  
+  <!-- ===== SOCIAL MEDIA LINK PREVIEW ===== -->
+  <!-- Open Graph (Facebook, WhatsApp, Discord) -->
+  <meta property="og:title" content="Anon Group Chat Is Here – Join the Anonymous Fun! 🎭" />
+  <meta property="og:description" content="Join anonymous group chats, play Truth or Dare, and share secret messages — free, safe, and fun!" />
+  <meta property="og:image" content="https://anonconnect.gamer.gd/banner.png" />
+  <meta property="og:url" content="https://anonconnect.gamer.gd" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AnonConnect" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Anon Group Chat Is Here – Join the Anonymous Fun! 🎭" />
+  <meta name="twitter:description" content="Connect anonymously, play, and explore fun group chats." />
+  <meta name="twitter:image" content="https://anonconnect.gamer.gd/banner.png" />
+  <meta name="twitter:site" content="@anonconnect" />
+
+  <!-- ===== FAVICON & STYLE ===== -->
+  <link rel="icon" type="image/png" href="https://anonconnect.gamer.gd/favicon.png" />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+<style>
+  /* ================= GLOBAL THEME ================= */
+  :root {
+    --violet: #6b4eff;
+    --violet-dark: #3c1cff;
+    --gold: #e6c670;
+    --gold-light: #f8e7a0;
+    --bg-light: linear-gradient(135deg, #f5f5f5, #e6e6ff);
+    --bg-dark: linear-gradient(135deg, #1b1633, #3c1cff);
+    --text-dark: #2a2352;
+    --text-light: #fff;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cabinet Grotesk', sans-serif; }
+  body { background: linear-gradient(135deg, #0a0014, #1a0030, #000);
+background-size: 400% 400%;
+animation: bgAnimation 15s ease infinite; }
+
+  /* ================= HEADER ================= */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 5%; background: linear-gradient(90deg, var(--violet), var(--violet-dark));
+    color: var(--text-light); box-shadow: var(--shadow); position: sticky; top:0; z-index:50; flex-wrap: wrap;
+  }
+  .topbar .brand { font-size:1.6rem; font-weight:800; letter-spacing:1px; flex:1; text-align:left; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
+  #auth-area { display:flex; align-items:center; justify-content:flex-end; flex:1; }
+  #auth-area button {
+    margin-left:10px; background: var(--gold); border:none; color: var(--text-dark);
+    padding:10px 16px; border-radius:12px; font-weight:600; cursor:pointer; transition: all 0.3s; box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  }
+  #auth-area button:hover { background: var(--gold-light); transform: translateY(-3px); }
+
+  /* ================= HERO ================= */
+  .hero {
+    position: relative; width:100%; height:90vh;
+    display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+    overflow:hidden; background: linear-gradient(135deg, #0a0014, #1a0030, #000);
+background-size: 400% 400%;
+animation: bgAnimation 15s ease infinite;
+    color:#fff;
+  }
+  .slideshow { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+  .slide { position:absolute; width:100%; height:100%; background-size:cover; background-position:center; opacity:0; transition:opacity 1s ease-in-out; border-radius:0; }
+  .slide-text {
+    position: relative; z-index:2; background: rgba(0,0,0,0.5);
+    padding:50px 30px; border-radius:15px; max-width:700px; margin:520px auto 30px; box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+  }
+  .slide-text h2 { font-size:clamp(1.8rem,3vw,3rem); color:var(--gold); margin-bottom:8px; text-shadow: 1px 1px 4px rgba(0,0,0,0.4); }
+  .slide-text p { font-size:clamp(0.9rem,2vw,1.1rem); color:#f5f5f5; }
+
+  .slideshow-controls { position: relative; z-index: 2; margin-top:15px; }
+  .slideshow-controls button {
+    background: var(--gold); border:none; margin:0 6px; font-size:1.3rem; width:45px; height:45px;
+    border-radius:50%; cursor:pointer; transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .slideshow-controls button:hover { background: var(--violet); color:#fff; transform: scale(1.1); }
+
+  /* CTA Buttons */
+  .hero-cta { z-index:2; display:flex; justify-content:center; gap:30px; margin-top:300px; }
+  .hero-cta #tourBtn2 {
+    background: linear-gradient(135deg, var(--violet), var(--violet-dark));
+    color:#fff; border:none; border-radius:12px; padding:14px 50px; font-size:1.1rem; font-weight:600;
+    cursor:pointer; transition:0.3s; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  }
+  .hero-cta #openSignup{
+    border: 1px solid var(--violet-dark);
+    padding:14px 50px;
+    font-weight:600;
+    border-radius: 12px;
+    background: none;
+  }
+  .hero-cta button:hover { background: linear-gradient(135deg, var(--violet-dark), var(--violet)); transform: translateY(-3px); }
+
+  /* ================= TOUR ================= */
+  .tour { padding:60px 8%; text-align:center; background: linear-gradient(120deg, #faf9ff 0%, #e6e6ff 100%); }
+  .tour h2 { color: var(--violet-dark); font-size: clamp(1.6rem,2.5vw,2.2rem); margin-bottom:20px; }
+  .tour ol { list-style:none; counter-reset: step; max-width:700px; margin:0 auto; text-align:left; }
+  .tour li { counter-increment: step; margin-bottom:16px; background: linear-gradient(120deg,#fff,#f4f4ff); padding:18px 22px;
+    border-left:6px solid var(--gold); border-radius:12px; box-shadow: var(--shadow);
+  }
+  .tour li::before { content:counter(step); font-weight:700; color: var(--violet); margin-right:10px; }
+
+  /* ================= MODAL ================= */
+  .modal { position: fixed; inset:0; background: rgba(0,0,0,0.6); display:flex; justify-content:center; align-items:center; z-index:200; }
+  .modal.hidden { display:none; }
+  .modal-content {
+    background: linear-gradient(145deg,#fff,#f5f5ff); padding:30px 40px; border-radius:15px; box-shadow: var(--shadow); width:90%; max-width:400px; position:relative;
+  }
+  .modal-content h3 { margin-bottom:15px; color:var(--violet-dark); }
+  .modal-content label { display:block; font-weight:500; margin-top:10px; color:var(--text-dark); }
+  .modal-content input { width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #ccc; outline:none; transition:0.3s; font-size:16px; }
+  .modal-content input:focus { border-color:var(--violet); }
+  .modal-content button { background: var(--gold); border:none; padding:12px 18px; margin-top:12px; border-radius:10px; cursor:pointer; font-weight:600; transition:0.3s; box-shadow:0 4px 15px rgba(0,0,0,0.2); }
+  .modal-content button:hover { background: var(--gold-light); }
+  .modal-content .close { position:absolute; top:10px; right:12px; background:none; border:none; font-size:1.3rem; cursor:pointer; color:#666; }
+
+  /* ================= FAQ ================= */
+  .faq-item { margin-bottom:15px; border:1px solid var(--violet); border-radius:12px; overflow:hidden; }
+  .faq-question { width:100%; padding:15px; background: linear-gradient(135deg, #0a0014, #1a0030, #000);background-size: 400% 400%;
+animation: bgAnimation 15s ease infinite; border:none; text-align:left; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+  .faq-question h3 { margin:0; color:white; }
+  .faq-arrow { font-size:18px; transition:transform 0.3s ease; }
+  .faq-answer { padding:0 15px 15px; background: linear-gradient(135deg, #0a0014, #1a0030, #000);
+background-size: 400% 400%;
+animation: bgAnimation 15s ease infinite; max-height:0; overflow:hidden; transition:max-height 0.3s ease; }
+  .faq-answer p, .faq-answer ul { margin:0; color:white; line-height:1.5; }
+  .faq-answer ul { padding-left:20px; }
+  .password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px; /* space for the eye icon */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 18px;
+  transition: color 0.2s;
+}
+
+.toggle-password:hover {
+  color: var(--accent);
+}
+
+body.light-mode .toggle-password {
+  color: #666;
+}
+body.light-mode .toggle-password:hover {
+  color: blueviolet;
+}
+
+
+  /* ================= RESPONSIVE ================= */
+  @media(max-width:992px){
+    .hero{height:80vh;}
+    .slide-text{padding:20px; width:90%;}
+    .hero-cta button{font-size:1rem; padding:10px 22px;}
+  }
+  @media(max-width:600px){
+    .topbar{flex-direction:column;text-align:center;}
+    .topbar .brand{margin-bottom:10px;}
+    .slide-text{padding:30px 15px;width:95%;}
+    .slide-text h2{font-size:1.4rem;}
+    .slide-text p{font-size:0.9rem;}
+    .hero-cta{gap:10px;}
+    .hero-cta button{width:80%; font-size:1rem;}
+    .tour{padding:40px 5%;}
+    .modal-content{width:95%; padding:20px;}
+  }
+</style>
+
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AnonConnect</div>
+    <div id="auth-area" style="display: flex;">
+      <button id="signupBtn">Sign up</button>
+      <button id="loginBtn" style="display:none">Log in</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div id="slideshow" class="slideshow">
+        <div class="slide" style="background-image:url('/IMG_1279.jpeg')">
+          <div class="slide-text"><h2>Connect anonymously with anyone</h2><p>Make friends, chat, send secrets.</p></div>
+        </div>
+        <div class="slide" style="background-image:url('anonconnect/IMG_1280.jpeg')">
+          <div class="slide-text"><h2>Create a private share link</h2><p>Share a link and get anonymous messages.</p></div>
+        </div>
+        <div class="slide" style="background-image:url('anonconnect/IMG_1279.jpeg')">
+          <div class="slide-text"><h2>Join group chats</h2><p>Friendly, mature, naughty — controlled by you.</p></div>
+        </div>
+        <div class="slide" style="background-image:url('/IMG_1281.jpeg')">
+          <div class="slide-text"><h2>Play quick games</h2><p>Trust & Dare Task with another user.</p></div>
+        </div>
+        <div class="slide" style="background-image:url('/IMG_1281.jpeg')">
+          <div class="slide-text"><h2>Available on any device</h2><p>Works on phones and desktop.</p></div>
+        </div>
+        <div class="slideshow-controls">
+          <button id="prevSlide" style="display:none;">&lt;</button>
+          <button id="nextSlide" style="display:none;">&gt;</button>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <button id="tourBtn2">Tour</button>
+        <button id="openSignup">Sign up</button>
+      </div>
+    </section>
+
+    <section id="tour" class="tour">
+      <h2>How AnonConnect works</h2>
+      <ol>
+        <li>Sign up with a username and password (Same Username won't be available twices).</li>
+        <li>Wait till your dashboard fully authenticated</li>
+        <li>Make sure you edit your profile during anything.</li>
+        <li>Go to Dashboard and join groups or create a shareable anonymous link.</li>
+        <li>Share the link — anyone can send anonymous messages to your inbox and you can also reply to the person if the user already have anonconnect account.</li>
+        <li>Make sure you read our <strong>Terms and Conditions</strong> before you use this website.</li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- Signup / Login modal -->
+<div id="authModal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close" id="closeAuth">✕</button>
+    <h3 id="authTitle">Sign up</h3>
+    <form id="authForm">
+      <label>Username</label>
+      <input id="username" type="text" required />
+
+      <label>Password</label>
+      <div class="password-wrapper">
+        <input id="password" type="password" required />
+        <div type="button" id="togglePassword" class="toggle-password" aria-label="Toggle password visibility">
+          👁️
+        </div>
+      </div>
+
+      <div style="margin-top:8px">
+        <button id="submitAuth">Continue</button>
+      </div>
+      <p id="authMsg" class="muted"></p>
+    </form>
+  </div>
+</div>
+
+  <section id="faq-section" style="max-width: 800px; margin: 40px auto; padding: 20px; background: #f8f9fa; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+  <h2 style="text-align: center; color: #6c5ce7; margin-bottom: 30px;">Frequently Asked Questions</h2>
+  
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      <h3>What is Anon Group Chat?</h3>
+      <span class="faq-arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      <p>Anon Group Chat is a fun, secure platform for anonymous messaging, group chats, and interactive games. Share thoughts anonymously, join themed groups, private message friends, or play Truth or Dare with view-once media (pics, videos, audio). Built with privacy in mind using Firebase for real-time features.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      <h3>How do I send anonymous messages?</h3>
+      <span class="faq-arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      <p>Log in to your dashboard, generate a unique anonymous link (e.g., yoursite.com/anon.html?username=yourname), and share it. Others can use the link to send you messages without revealing their identity. Replies are possible if they provide their username.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      <h3>What are the group chat categories?</h3>
+      <span class="faq-arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      <p>Join one of three themed groups on group.html:
+        <ul>
+          <li><strong>Friendly:</strong> Casual chats for all ages—light-hearted fun and connections.</li>
+          <li><strong>Mature:</strong> Adult conversations (18+ only)—deeper topics, must agree to terms.</li>
+          <li><strong>Naughty:</strong> Playful, flirty interactions (18+ only)—strict terms apply for respectful fun.</li>
+        </ul>
+        Each group has private messaging and real-time chat powered by Firebase.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      <h3>What are the terms and conditions for groups?</h3>
+      <span class="faq-arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      <p>Before joining, read the terms on group.html:
+        <ul>
+          <li><strong>All Groups:</strong> Be 18+ for Mature/Naughty; respect others; no harassment, spam, or illegal content. Media (pics, videos, audio) is view-once and deleted after reading.</li>
+          <li><strong>Friendly:</strong> Keep it PG—family-friendly vibes only.</li>
+          <li><strong>Mature:</strong> Adult topics OK, but no explicit media without consent.</li>
+          <li><strong>Naughty:</strong> Flirty fun only; explicit content allowed but must follow consent rules—violations lead to bans.</li>
+        </ul>
+        Violations result in removal from groups and potential account suspension.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      <h3>How does the Truth or Dare game work?</h3>
+      <span class="faq-arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      <p>In your dashboard or groups, start a Truth or Dare session with friends. Take turns answering truths or completing dares. Send view-once media (pics, videos, audio) for dares—it's encrypted and auto-deletes after viewing. Track scores and history in your insights panel. Perfect for group fun!</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      <h3>Is my data private?</h3>
+      <span class="faq-arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      <p>Yes! Anonymous messages don't reveal sender identities unless they choose to. Profile pics are stored as secure Base64 strings in Firebase Database. View-once media is encrypted and deleted. We follow strict privacy rules—no data selling. Log in with Firebase Auth for secure access.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      <h3>How do I get started?</h3>
+      <span class="faq-arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      <p>1. Sign up/log in on index.html.<br>2. Complete your profile (username, optional pic).<br>3. Generate an anonymous link in your dashboard.<br>4. Join a group on group.html (read terms first).<br>5. Chat, play Truth or Dare, or private message!</p>
+      <p>If you're new, check our welcome notification for tips.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      <h3>Need help or have issues?</h3>
+      <span class="faq-arrow">▼</span>
+    </button>
+    <div class="faq-answer">
+      <p>Contact support via our email Ogundeleblessing02@gmail.com. For technical issues (e.g., links not working), check your browser console or ensure Firebase is enabled.</p>
+    </div>
+  </div>
+</section>
+  <a href="rule.html" style=" color: whitesmoke; padding: 8px 100px; border-radius: 12px; background: none; border: none; font-size: 20px; font-weight: 500; text-decoration: underline;">Terms and Conditions</a>
+
+<script type="module">
+  // --------------------------
+  // 🔥 Import only what you need
+  // --------------------------
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+  import {
+    getAuth,
+    setPersistence,
+    browserLocalPersistence,
+    onAuthStateChanged,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword
+  } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+  import {
+    getDatabase,
+    ref,
+    set as dbSet
+  } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js";
+
+  // --------------------------
+  // ⚙️ Firebase Config
+  // --------------------------
+  const firebaseConfig = {
+    apiKey: "AIzaSyChfpT3BU8J2XKm9NrhppWUMd4d8o3j4HQ",
+    authDomain: "anonconnect-f25c0.firebaseapp.com",
+    databaseURL: "https://anonconnect-f25c0-default-rtdb.firebaseio.com",
+    projectId: "anonconnect-f25c0",
+    storageBucket: "anonconnect-f25c0.firebasestorage.app",
+    messagingSenderId: "160270594223",
+    appId: "1:160270594223:web:73c29f516522b72953a45a",
+    measurementId: "G-03TNCJ6242"
+  };
+
+  // --------------------------
+  // 🚀 Init Firebase
+  // --------------------------
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+  await setPersistence(auth, browserLocalPersistence);
+
+  // --------------------------
+  // 🎭 Custom Error Messages
+  // --------------------------
+  function handleAuthError(error) {
+    const messages = {
+      "auth/invalid-email": "Invalid Username or Password",
+      "auth/email-already-in-use": "Username already taken.",
+      "auth/weak-password": "Weak password — choose a stronger one.",
+      "auth/user-not-found": "Account not found.",
+      "auth/wrong-password": "Incorrect password.",
+      "auth/invalid-credential": "Incorrect username or password.",
+      "auth/too-many-requests": "Too many attempts, try again later.",
+      "auth/network-request-failed": "No internet connection."
+    };
+    return messages[error.code] || "Something went wrong. Try again.";
+  }
+
+  // --------------------------
+  // 👁️ Password Toggle
+  // --------------------------
+  const togglePassword = document.getElementById("togglePassword");
+  const passwordInput = document.getElementById("password");
+  if (togglePassword && passwordInput) {
+    togglePassword.addEventListener("click", () => {
+      const type = passwordInput.type === "password" ? "text" : "password";
+      passwordInput.type = type;
+      togglePassword.textContent = type === "password" ? "👁️" : "🙈";
+    });
+  }
+
+  // --------------------------
+  // ❓ FAQ Toggle
+  // --------------------------
+  window.toggleFAQ = (button) => {
+    const answer = button.nextElementSibling;
+    const arrow = button.querySelector('.faq-arrow');
+    if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+      answer.style.maxHeight = '0px';
+      arrow.textContent = '▼';
+    } else {
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      arrow.textContent = '▲';
+    }
+  };
+
+  // --------------------------
+  // 🎠 Slideshow
+  // --------------------------
+  const slides = document.querySelectorAll('.slide');
+  const nextSlideBtn = document.getElementById('nextSlide');
+  const prevSlideBtn = document.getElementById('prevSlide');
+  if (slides.length > 0 && nextSlideBtn && prevSlideBtn) {
+    let idx = 0;
+    const show = (i) => slides.forEach((s, si) => (s.style.opacity = si === i ? 1 : 0));
+    const nextSlide = () => { idx = (idx + 1) % slides.length; show(idx); };
+    show(0);
+    setInterval(nextSlide, 5000);
+    nextSlideBtn.onclick = nextSlide;
+    prevSlideBtn.onclick = () => { idx = (idx - 1 + slides.length) % slides.length; show(idx); };
+  }
+
+  // --------------------------
+  // 🪟 Auth Modal
+  // --------------------------
+  const authModal = document.getElementById('authModal');
+  const authTitle = document.getElementById('authTitle');
+  const openSignup = document.getElementById('openSignup');
+  const signupBtn = document.getElementById('signupBtn');
+  const loginBtn = document.getElementById('loginBtn');
+  const tourBtn2 = document.getElementById('tourBtn2');
+
+  if (tourBtn2) tourBtn2.onclick = () => document.getElementById('tour').scrollIntoView({ behavior: 'smooth' });
+
+  const openModal = (mode = 'signup') => {
+    authModal.classList.remove('hidden');
+    authTitle.textContent = mode === 'signup' ? 'Sign up' : 'Log in';
+    document.getElementById('submitAuth').textContent = mode === 'signup' ? 'Sign up' : 'Log in';
+    document.getElementById('authMsg').textContent = '';
+    authModal.dataset.mode = mode;
+
+    const stored = localStorage.getItem('anon_username');
+    if (stored) document.getElementById('username').value = stored;
+  };
+
+  if (openSignup) openSignup.onclick = () => openModal('signup');
+  if (signupBtn) signupBtn.onclick = () => openModal('signup');
+  if (loginBtn) loginBtn.onclick = () => openModal('login');
+
+  document.getElementById('closeAuth').onclick = () => authModal.classList.add('hidden');
+
+  // --------------------------
+  // 🔑 Auth Logic
+  // --------------------------
+  document.getElementById('authForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const mode = authModal.dataset.mode || 'signup';
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const authMsg = document.getElementById('authMsg');
+
+    if (!username || !password) {
+      authMsg.textContent = 'Enter username & password';
+      return;
+    }
+
+    const email = `${username}@anonconnect.local`;
+
+    try {
+      if (mode === 'signup') {
+        const userCred = await createUserWithEmailAndPassword(auth, email, password);
+
+        await dbSet(ref(db, `/users/${userCred.user.uid}`), {
+          username,
+          createdAt: Date.now(),
+          lastSeen: Date.now(),
+        });
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+      }
+
+      localStorage.setItem('anon_username', username);
+      authModal.classList.add('hidden');
+      window.location.href = 'dashboard.html';
+
+    } catch (error) {
+      console.error(error);
+      authMsg.textContent = handleAuthError(error);
+    }
+  });
+
+  // --------------------------
+  // 🔁 Auto Login Detection
+  // --------------------------
+  const stored = localStorage.getItem('anon_username');
+  if (loginBtn) {
+    loginBtn.style.display = 'inline-block';
+    loginBtn.textContent = stored ? `Log in (${stored})` : 'Log in';
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      console.log("✅ User already logged in");
+      window.location.href = "dashboard.html";
+    }
+  });
+
+  console.log("✅ Firebase initialized");
+</script>
+
+
+</body>
+</html>
